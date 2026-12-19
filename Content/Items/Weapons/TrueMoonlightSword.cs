@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Particles;
@@ -17,7 +18,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
     {
         public override void SetDefaults()
         {
-            Item.damage = 130;
+            Item.damage = CrossModSystem.IEoRBalancing ? 110 : 130;
             Item.DamageType = ModContent.GetInstance<MeleeDamageClass>();
             Item.width = 48;
             Item.height = 60;

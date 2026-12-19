@@ -1,6 +1,7 @@
 using CalamityEntropyLegacy.Content.Cooldowns;
 using CalamityEntropyLegacy.Content.Items.Weapons.Fractal;
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -62,6 +63,15 @@ namespace CalamityEntropyLegacy.Content.Items.Donator
         {
             if (player.altFunctionUse != 2 && player.ownedProjectileCounts[Item.shoot] > 0)
                 return false;
+
+            if (CrossModSystem.IEoRBalancing)
+            {
+                if (player.altFunctionUse == 2 && player.HasCooldown(YoungMasterDashCD.ID) && player.ownedProjectileCounts[Item.shoot] > 0)
+                {
+                    return false;
+                }
+            }
+
             return true;
         }
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)

@@ -415,7 +415,11 @@ Items: {
 
 	VoidMonument: {
 		DisplayName: Void Monument
-		Tooltip: ""
+		Tooltip:
+			'''
+			Swing the monolith around in a 4 swing combo that creates a shockwave and inflicts [cebuff:CalamityEntropyLegacy/VoidTouch] on hit
+			When on solid ground the 4th swing will cause a wave of monoliths to erupt from the ground
+			'''
 	}
 
 	Lore: {
@@ -474,12 +478,12 @@ Items: {
 
 	BrokenChainsaw: {
 		DisplayName: Broken Chainsaw
-		Tooltip: After a while this weapon overheats, disabling its use for a bit
+		Tooltip: ""
 	}
 
 	MechanicalChainsaw: {
 		DisplayName: Mechanical Chainsaw
-		Tooltip: After a while this weapon overheats, disabling its use for a bit
+		Tooltip: Inflicts [cebuff:CalamityEntropyLegacy/MechanicalTrauma]
 	}
 
 	EnslavedStar: {
@@ -2375,7 +2379,7 @@ Items: {
 		DisplayName: Brilliant Fractal
 		Tooltip:
 			'''
-			Summons homing stars and swords that charge at the cursor on swing
+			Summons homing stars and swords that charge at the enemy on swing
 			'[c/f2ffd4:You took this old blade and polished it anew...]'
 			'''
 	}

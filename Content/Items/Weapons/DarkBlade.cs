@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Content.Items.Donator;
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Particles;
@@ -22,7 +23,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         }
         public override void SetDefaults()
         {
-            Item.damage = Main.zenithWorld ? 999 : 74;
+            Item.damage = Main.zenithWorld ? 999 : CrossModSystem.IEoRBalancing ? 64 : 74;
             Item.DamageType = DamageClass.Melee;
             Item.width = 108;
             Item.height = 108;
@@ -32,7 +33,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 7;
             Item.value = CalamityGlobalItem.RarityGreenBuyPrice;
-            Item.rare = ItemRarityID.Green;
+            Item.rare = CrossModSystem.IEoRBalancing ? ItemRarityID.LightRed : ItemRarityID.Green;
             Item.UseSound = null;
             Item.noMelee = true;
             Item.noUseGraphic = true;

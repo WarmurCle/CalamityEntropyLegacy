@@ -2,6 +2,7 @@ using CalamityEntropyLegacy.Content.Buffs;
 using CalamityEntropyLegacy.Content.Items.Armor.Azafure;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.Items;
@@ -35,7 +36,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.useAnimation = 10;
             Item.autoReuse = true;
             Item.DamageType = ModContent.GetInstance<TrueMeleeDamageClass>();
-            Item.damage = 120;
+            Item.damage = CrossModSystem.IEoRBalancing ? 110 : 120;
             Item.knockBack = 6;
             Item.crit = 15;
             Item.channel = true;
@@ -137,7 +138,22 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         }
         public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox)
         {
-            return CEUtils.LineThroughRect(Projectile.Center, Projectile.Center + Projectile.rotation.ToRotationVector2() * 160 * Scale, targetHitbox, 256);
+            if (!CrossModSystem.IEoRBalancing)
+            {
+                return CEUtils.LineThroughRect(Projectile.Center, Projectile.Center + Projectile.rotation.ToRotationVector2() * 160 * Scale, targetHitbox, 256);
+            }
+            else
+            {
+                if (Projectile.frameCounter < 5 && Projectile.ai[0] <= 5)
+                    return false;
+
+                return CEUtils.LineThroughRect(
+                    Projectile.Center,
+                    Projectile.Center + Projectile.rotation.ToRotationVector2() * 160 * Scale,
+                    targetHitbox,
+                    256
+                );
+            }
         }
         public bool shake = true;
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)

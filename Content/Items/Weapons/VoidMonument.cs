@@ -1,4 +1,6 @@
 using CalamityEntropyLegacy.Content.Projectiles.monument;
+using CalamityEntropyLegacy.Core;
+using CalamityMod;
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Placeables.FurnitureVoid;
 using CalamityMod.Tiles.Furniture.CraftingStations;
@@ -12,8 +14,8 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
     {
         public override void SetDefaults()
         {
-            Item.damage = 580;
-            Item.DamageType = DamageClass.Melee;
+            Item.damage = CrossModSystem.IEoRBalancing ? 160 : 580;
+            Item.DamageType = CrossModSystem.IEoRBalancing ? ModContent.GetInstance<TrueMeleeDamageClass>() : DamageClass.Melee;
             Item.width = 100;
             Item.noUseGraphic = true;
             Item.height = 100;

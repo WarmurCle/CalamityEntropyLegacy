@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using Terraria;
@@ -29,7 +30,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.autoReuse = true;
             Item.scale = 1f;
             Item.DamageType = ModContent.GetInstance<TrueMeleeDamageClass>();
-            Item.damage = 100;
+            Item.damage = CrossModSystem.IEoRBalancing ? 75 : 100;
             Item.knockBack = 6;
             Item.UseSound = CEUtils.GetSound("powerwhip");
             Item.crit = 6;

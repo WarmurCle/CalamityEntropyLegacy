@@ -1,5 +1,7 @@
 using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Dusts;
+using CalamityEntropyLegacy.Core;
+using CalamityMod;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -22,7 +24,7 @@ namespace CalamityEntropyLegacy.Content.Projectiles.monument
         }
         public override void SetDefaults()
         {
-            Projectile.DamageType = DamageClass.Summon;
+            Projectile.DamageType = CrossModSystem.IEoRBalancing ? ModContent.GetInstance<TrueMeleeDamageClass>() : DamageClass.Summon;
             Projectile.width = 256;
             Projectile.height = 256;
             Projectile.friendly = true;

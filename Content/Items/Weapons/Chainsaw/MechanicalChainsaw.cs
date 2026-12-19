@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles.Chainsaw;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items.Materials;
 using Terraria;
@@ -11,7 +12,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Chainsaw
     {
         public override void SetDefaults()
         {
-            Item.damage = 80;
+            Item.damage = CrossModSystem.IEoRBalancing ? 40 : 80;
             Item.DamageType = ModContent.GetInstance<TrueMeleeDamageClass>();
             Item.width = 42;
             Item.height = 42;

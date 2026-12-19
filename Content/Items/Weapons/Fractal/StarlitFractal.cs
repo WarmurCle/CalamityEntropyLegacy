@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.Dusts;
@@ -23,7 +24,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Fractal
     {
         public override void SetDefaults()
         {
-            Item.damage = 85;
+            Item.damage = CrossModSystem.IEoRBalancing ? 75 : 85;
             Item.crit = 7;
             Item.DamageType = DamageClass.Melee;
             Item.width = 48;

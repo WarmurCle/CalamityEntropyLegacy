@@ -1,3 +1,4 @@
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Particles;
 using Microsoft.Xna.Framework.Graphics;
@@ -23,6 +24,7 @@ namespace CalamityEntropyLegacy.Content.Projectiles
             Projectile.friendly = true;
             Projectile.penetrate = -1;
             Projectile.tileCollide = false;
+            Projectile.scale = CrossModSystem.IEoRBalancing ? 0.7f : 1;
         }
         public int attackType { get { return (int)Projectile.ai[0]; } }
         public List<Vector2> oldPos = new List<Vector2>();

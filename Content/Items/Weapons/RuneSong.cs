@@ -2,6 +2,7 @@ using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Buffs;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Dusts;
 using CalamityMod.Items;
@@ -19,7 +20,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
     {
         public override void SetDefaults()
         {
-            Item.damage = 230;
+            Item.damage = CrossModSystem.IEoRBalancing ? 165 : 230;
             Item.DamageType = ModContent.GetInstance<TrueMeleeDamageClass>();
             Item.width = 56;
             Item.noUseGraphic = true;
