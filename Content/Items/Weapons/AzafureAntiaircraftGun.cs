@@ -3,6 +3,7 @@ using CalamityEntropyLegacy.Content.Items.Armor.Azafure;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.Items;
@@ -32,8 +33,8 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.DamageType = DamageClass.Ranged;
             Item.width = 80;
             Item.height = 28;
-            Item.useTime = 90;
-            Item.useAnimation = 90;
+            Item.useTime = CrossModSystem.IEoRBalancing ? 140 : 90;
+            Item.useAnimation = CrossModSystem.IEoRBalancing ? 140 : 90;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 16;
             Item.value = CalamityGlobalItem.RarityRedBuyPrice;

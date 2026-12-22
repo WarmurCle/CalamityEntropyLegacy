@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items.Materials;
 using CalamityMod.Items.Weapons.Ranged;
@@ -26,7 +27,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         }
         public override void SetDefaults()
         {
-            Item.damage = 25;
+            Item.damage = CrossModSystem.IEoRBalancing ? 15 : 25;
             Item.DamageType = DamageClass.Ranged;
             Item.width = 36;
             Item.height = 110;

@@ -1,3 +1,4 @@
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -16,8 +17,8 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.height = 50;
             Item.damage = 21;
             Item.DamageType = DamageClass.Ranged;
-            Item.useTime = 5;
-            Item.useAnimation = 5;
+            Item.useTime = CrossModSystem.IEoRBalancing ? 10 : 5;
+            Item.useAnimation = CrossModSystem.IEoRBalancing ? 10 : 5;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.noMelee = true;
             Item.knockBack = 5f;

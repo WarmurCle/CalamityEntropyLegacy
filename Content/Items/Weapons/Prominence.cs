@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Weapons.Ranged;
@@ -10,6 +11,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CalamityEntropyLegacy.Content.Items.Weapons
 {
@@ -24,7 +26,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         {
             Item.width = 50;
             Item.height = 80;
-            Item.damage = 78;
+            Item.damage = CrossModSystem.IEoRBalancing ? 70 : 78;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 25;
             Item.useAnimation = 25;
@@ -47,6 +49,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             SparkleParticle impactParticle = new SparkleParticle(position + velocity, Vector2.Zero, impactColor, Color.OrangeRed, impactParticleScale, 8, 0.16f, 2f);
             GeneralParticleHandler.SpawnParticle(impactParticle);
 
+            int burstDamage = CrossModSystem.IEoRBalancing ? damage / 12 : damage / 6;
 
             Main.LocalPlayer.Calamity().GeneralScreenShakePower = 4 * player.Entropy().GetPressure();
             for (int i = 0; i < 64; i++)
@@ -62,7 +65,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             }
             for (int i = 0; i < 26; i++)
             {
-                Projectile.NewProjectile(source, position, velocity.RotatedByRandom(0.64f) * 0.6f * Main.rand.NextFloat(0.4f, 1f), ModContent.ProjectileType<ProminenceSplitShot>(), damage / 6, knockback * 2, player.whoAmI);
+                Projectile.NewProjectile(source, position, velocity.RotatedByRandom(0.64f) * 0.6f * Main.rand.NextFloat(0.4f, 1f), ModContent.ProjectileType<ProminenceSplitShot>(), burstDamage, knockback * 2, player.whoAmI);
                 Vector2 vel = velocity.RotatedByRandom(0.84f) * 1.4f * Main.rand.NextFloat(0.4f, 1f);
                 EParticle.NewParticle(new StrikeParticle(), position, vel, Color.Lerp(Color.OrangeRed, new Color(255, 231, 66), Main.rand.NextFloat()), 0.24f, 1, true, BlendState.Additive, vel.ToRotation());
             }

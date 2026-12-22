@@ -1,3 +1,4 @@
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Dusts;
 using CalamityMod.Enums;
@@ -14,6 +15,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace CalamityEntropyLegacy.Content.Items.Weapons
 {
@@ -33,7 +35,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         {
             Item.width = 134;
             Item.height = 38;
-            Item.damage = 120;
+            Item.damage = CrossModSystem.IEoRBalancing ? 110 : 120;
             Item.DamageType = DamageClass.Ranged;
             Item.useTime = 9;
             Item.useAnimation = 9;

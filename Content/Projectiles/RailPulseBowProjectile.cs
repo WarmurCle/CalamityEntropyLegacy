@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Content.Items.Weapons;
 using CalamityEntropyLegacy.Content.Projectiles.TwistedTwin;
+using CalamityEntropyLegacy.Core;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using Terraria;
@@ -81,7 +82,15 @@ namespace CalamityEntropyLegacy.Content.Projectiles
                 player.itemTime = 3;
                 if (Projectile.ai[1] < maxCharge)
                 {
-                    Projectile.ai[1] += 1.8f * player.GetTotalAttackSpeed(DamageClass.Ranged) * (1 + player.Entropy().WeaponBoost);
+                    float chargeRate = 1.8f * player.GetTotalAttackSpeed(DamageClass.Ranged) * (1 + player.Entropy().WeaponBoost);
+
+                    if (CrossModSystem.IEoRBalancing)
+                    {
+                        float useTime = player.HeldItem.useTime > 0 ? player.HeldItem.useTime : 1f;
+                        chargeRate *= 5f / useTime;
+                    }
+
+                    Projectile.ai[1] += chargeRate;
                     if (Projectile.ai[1] >= maxCharge)
                     {
                     }
