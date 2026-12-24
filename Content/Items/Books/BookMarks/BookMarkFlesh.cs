@@ -1,3 +1,4 @@
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using CalamityMod.Projectiles.Magic;
 using Microsoft.Xna.Framework.Graphics;
@@ -19,7 +20,10 @@ namespace CalamityEntropyLegacy.Content.Items.Books.BookMarks
         public override void ModifyStat(EBookStatModifer modifer)
         {
             modifer.PenetrateAddition += 1;
-            modifer.lifeSteal += 0.25f;
+            if (!CrossModSystem.IEoRBalancing)
+            {
+                modifer.lifeSteal += 0.25f;
+            }
         }
         public override Color tooltipColor => Color.Red;
         public override EBookProjectileEffect getEffect()
@@ -37,6 +41,32 @@ namespace CalamityEntropyLegacy.Content.Items.Books.BookMarks
                 {
                     Projectile.NewProjectile(projectile.GetSource_FromThis(), projectile.Center, CEUtils.randomRot().ToRotationVector2() * 4, ModContent.ProjectileType<BloodBeam>(), (damageDone / 9).Softlimitation(200), projectile.knockBack / 3, projectile.owner);
                 }
+            }
+
+            var plr = projectile.GetOwner();
+
+            if (CrossModSystem.IEoRBalancing && plr.statLife < plr.statLifeMax2 && Main.rand.NextBool(4))
+            {
+                if (Main.myPlayer != projectile.owner)
+                    return;
+
+                if (!target.CanBeChasedBy(projectile))
+                    return;
+
+                Projectile.NewProjectile(
+                    projectile.GetSource_FromThis(),
+                    projectile.Center,
+                    Microsoft.Xna.Framework.Vector2.Zero,
+                    305,
+                    0,
+                    0f,
+                    projectile.owner,
+                    plr.whoAmI,
+                    1,
+                    0f
+                );
+
+                plr.lifeSteal -= 2;
             }
         }
     }

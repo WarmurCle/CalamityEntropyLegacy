@@ -2,6 +2,7 @@ using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.UI.EntropyBookUI;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Dusts;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -17,7 +18,7 @@ namespace CalamityEntropyLegacy.Content.Items.Books
         public override void SetDefaults()
         {
             base.SetDefaults();
-            Item.damage = 68;
+            Item.damage = CrossModSystem.IEoRBalancing ? 58 : 68;
             Item.useAnimation = Item.useTime = 29;
             Item.crit = 10;
             Item.mana = 18;

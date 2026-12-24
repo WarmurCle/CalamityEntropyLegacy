@@ -83,6 +83,7 @@ namespace CalamityEntropyLegacy.Content.Items.Books
         }
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
+            base.OnHitNPC(target, hit, damageDone);
             Explode();
         }
         public override bool OnTileCollide(Vector2 oldVelocity)

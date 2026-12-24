@@ -1705,8 +1705,8 @@ Items: {
 		Tooltip:
 			'''
 			Projectiles burst into damaging blood beams on hit that inflict [cbuff:CalamityMod/BurningBlood]
-			Increases armor penetration by 1
-			This book's projectiles steal life from enemies
+			Increases book projectile pierce by 1
+			Attacks have a 25% chance to steal 1 life on hit
 			'''
 	}
 
@@ -1942,7 +1942,11 @@ Items: {
 
 	BookMarkScorpio: {
 		DisplayName: Bookmark - Scorpio
-		Tooltip: This book's attacks inflict [cbuff:CalamityEntropyLegacy/AstralScorpionPoisonous]
+		Tooltip:
+			'''
+			This book's attacks inflict Astral Scorpion Poison
+			Astral Scorpion Poison deals damage over time, with repeat inflictions increasing the poison's damage
+			'''
 	}
 
 	BookmarkPactOfDecay: {

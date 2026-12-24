@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -19,7 +20,7 @@ namespace CalamityEntropyLegacy.Content.Items.Books.BookMarks
         public override Texture2D UITexture => BookMark.GetUITexture("Mechanical");
         public override void ModifyStat(EBookStatModifer modifer)
         {
-            modifer.Homing += 0.22f;
+            modifer.Homing += CrossModSystem.IEoRBalancing ? 0.12f : 0.22f;
         }
         public override Color tooltipColor => Color.LightGray;
         public override EBookProjectileEffect getEffect()
