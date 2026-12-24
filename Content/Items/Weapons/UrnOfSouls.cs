@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using Terraria;
 using Terraria.ID;
@@ -12,7 +13,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         {
             Item.width = 44;
             Item.height = 44;
-            Item.damage = 72;
+            Item.damage = CrossModSystem.IEoRBalancing ? 58 : 72;
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.useAnimation = Item.useTime = 20;

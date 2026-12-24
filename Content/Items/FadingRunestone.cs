@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Content.Rarities;
 using CalamityEntropyLegacy.Content.Tiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items.Materials;
 using Terraria;
 using Terraria.DataStructures;
@@ -34,12 +35,21 @@ namespace CalamityEntropyLegacy.Content.Items
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddIngredient<ExoPrism>(5)
-                .AddIngredient<AshesofAnnihilation>(5)
+            Recipe recipe = CreateRecipe()
                 .AddIngredient<VoidBar>(5)
-                .AddTile<VoidWellTile>()
-                .Register();
+                .AddIngredient<ExoPrism>(5)
+                .AddIngredient<AshesofAnnihilation>(5);
+
+            if (CrossModSystem.IEoRBalancing)
+            {
+                if (ModLoader.TryGetMod("CalamityHunt", out Mod hunt))
+                    recipe.AddIngredient(hunt.Find<ModItem>("ChromaticMass").Type, 5);
+                if (ModLoader.TryGetMod("NoxusBoss", out Mod wotg))
+                    recipe.AddIngredient(wotg.Find<ModItem>("MetallicChunk").Type);
+            }
+
+            recipe.AddTile<VoidWellTile>();
+            recipe.Register();
         }
     }
 }

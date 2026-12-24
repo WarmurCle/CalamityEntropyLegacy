@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Common;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Particles;
 using Microsoft.Xna.Framework.Graphics;
@@ -54,7 +55,7 @@ namespace CalamityEntropyLegacy.Content.Items.Books.BookMarks
             Projectile.minionSlots = 0;
         }
         public int num = -1;
-        public override float DamageMult => 0.75f;
+        public override float DamageMult => CrossModSystem.IEoRBalancing ? 0.6f : 0.75f;
         public override void AI()
         {
             base.AI();

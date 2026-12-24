@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Common;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Buffs.DamageOverTime;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -32,12 +33,24 @@ namespace CalamityEntropyLegacy.Content.Items.Books
 
         public override void AddRecipes()
         {
-            CreateRecipe()
+            if (!CrossModSystem.IEoRBalancing)
+            {
+                CreateRecipe()
                 .AddIngredient<PrimordialEarth>()
                 .AddIngredient<DepthCells>(3)
                 .AddIngredient(ItemID.Ectoplasm, 8)
                 .AddTile(TileID.Bookcases)
                 .Register();
+            }
+            else
+            {
+                CreateRecipe()
+                .AddIngredient<Serpentine>()
+                .AddIngredient<DepthCells>(3)
+                .AddIngredient(ItemID.Ectoplasm, 8)
+                .AddTile(TileID.Bookcases)
+                .Register();
+            }
         }
     }
 

@@ -1,5 +1,6 @@
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -22,7 +23,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Malign
         {
             Item.width = 62;
             Item.height = 62;
-            Item.damage = 23;
+            Item.damage = CrossModSystem.IEoRBalancing ? 20 : 23;
             Item.crit = 5;
             Item.noMelee = true;
             Item.useAnimation = Item.useTime = 5;

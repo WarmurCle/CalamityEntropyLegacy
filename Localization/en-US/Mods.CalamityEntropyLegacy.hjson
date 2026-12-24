@@ -1712,7 +1712,7 @@ Items: {
 
 	BookMarkIce: {
 		DisplayName: Bookmark - Icy
-		Tooltip: Flings an ice sword at the target on hit that inflicts [cbuff:Frostburn]
+		Tooltip: Summon an ice sword with every book projectile that flies towards your cursor and inflicts [cbuff:Frostburn]
 	}
 
 	InfiniteBook: {
@@ -4789,7 +4789,7 @@ PrefixitemDesc: Right Click on a piece of armor with this to grant it a prefix
 MariviniumSet:
 	'''
 	Increases your max number of minions by 10
-	75% increased summon Damage
+	75% increased summon damage
 	+135 maximum stealth
 	Increased life regeneration when standing still
 	Immunity to most debuffs

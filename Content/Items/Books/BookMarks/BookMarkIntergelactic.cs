@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -37,7 +38,7 @@ namespace CalamityEntropyLegacy.Content.Items.Books.BookMarks
             {
                 if (Main.GameUpdateCount % 50 == 0)
                 {
-                    Projectile.NewProjectile(projectile.GetSource_FromAI(), projectile.Center, projectile.velocity * 0.6f, ModContent.ProjectileType<NovaSlimerProj>(), book.CauculateProjectileDamage(1.25f), projectile.knockBack, projectile.owner);
+                    Projectile.NewProjectile(projectile.GetSource_FromAI(), projectile.Center, projectile.velocity * 0.6f, ModContent.ProjectileType<NovaSlimerProj>(), book.CauculateProjectileDamage(CrossModSystem.IEoRBalancing ? 1 : 1.25f), projectile.knockBack, projectile.owner);
                 }
             }
         }

@@ -1,7 +1,9 @@
 using CalamityEntropyLegacy.Content.Items.Donator;
 using CalamityEntropyLegacy.Content.Tiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using CalamityMod.Items.Accessories;
+using CalamityMod.Items.Materials;
 using CalamityMod.Rarities;
 using System;
 using System.Collections.Generic;
@@ -89,14 +91,21 @@ namespace CalamityEntropyLegacy.Content.Items.Accessories
 
         public override void AddRecipes()
         {
-            CreateRecipe().
+            Recipe recipe = CreateRecipe().
                     AddIngredient<ChaliceOfTheBloodGod>().
                     AddIngredient<TheAbsorber>().
                     AddIngredient<Radiance>().
                     AddIngredient(5295).
                     AddIngredient<FadingRunestone>(3).
-                    AddTile<VoidWellTile>().
-                    Register();
+                    AddTile<VoidWellTile>();
+
+            if (CrossModSystem.IEoRBalancing)
+            {
+                if (ModLoader.TryGetMod("InfernalEclipseAPI", out Mod ieor) && ModLoader.TryGetMod("NoxusBoss", out Mod wotg))
+                    recipe.AddIngredient(ieor.Find<ModItem>("AlloyofEden").Type, 1);
+            }
+
+            recipe.Register();
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)

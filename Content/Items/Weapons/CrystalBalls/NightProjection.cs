@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using Terraria;
 using Terraria.ID;
@@ -12,7 +13,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.CrystalBalls
         {
             Item.width = 44;
             Item.height = 44;
-            Item.damage = 70;
+            Item.damage = CrossModSystem.IEoRBalancing ? 60 : 70;
             Item.crit = 10;
             Item.noMelee = true;
             Item.noUseGraphic = true;
