@@ -44,8 +44,6 @@ namespace CalamityEntropyLegacy.Content.Items
             {
                 if (ModLoader.TryGetMod("CalamityHunt", out Mod hunt))
                     recipe.AddIngredient(hunt.Find<ModItem>("ChromaticMass").Type, 5);
-                if (ModLoader.TryGetMod("NoxusBoss", out Mod wotg))
-                    recipe.AddIngredient(wotg.Find<ModItem>("MetallicChunk").Type);
             }
 
             recipe.AddTile<VoidWellTile>();

@@ -1,6 +1,7 @@
 using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Buffs;
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -69,7 +70,7 @@ namespace CalamityEntropyLegacy.Content.Projectiles
                         p.timeLeft = 40;
                     }
                 }
-                Projectile.NewProjectile(Projectile.GetSource_FromAI(), target.Center + CEUtils.randomRot().ToRotationVector2() * Main.rand.NextFloat(160, 200), Vector2.Zero, ds_type, (int)(Projectile.GetOwner().GetTotalDamage(DamageClass.Summon).ApplyTo(18)), 0, Projectile.GetOwner().whoAmI);
+                Projectile.NewProjectile(Projectile.GetSource_FromAI(), target.Center + CEUtils.randomRot().ToRotationVector2() * Main.rand.NextFloat(160, 200), Vector2.Zero, ds_type, (int)(Projectile.GetOwner().GetTotalDamage(DamageClass.Summon).ApplyTo(CrossModSystem.IEoRBalancing ? 6 : 18)), 0, Projectile.GetOwner().whoAmI);
             }
             if (Projectile.localAI[1]++ == 0)
             {

@@ -4,6 +4,7 @@ using CalamityEntropyLegacy.Content.Items.Weapons.AzafureMissileLauncher;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
 using CalamityMod.Particles;
@@ -22,7 +23,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.PeaceKey
         {
             Item.width = 56;
             Item.height = 20;
-            Item.damage = 1700;
+            Item.damage = CrossModSystem.IEoRBalancing ? 1000 : 1700;
             Item.mana = 0;
             Item.useTime = Item.useAnimation = 24;
             Item.useStyle = ItemUseStyleID.HoldUp;

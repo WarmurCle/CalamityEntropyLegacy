@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Whips
         }
         public override void SetDefaults()
         {
+            Item.damage = CrossModSystem.IEoRBalancing ? 32 : 40;
             Item.DefaultToWhip(ModContent.ProjectileType<DaylightProjectile>(), 40, 4, 8f, 30);
             Item.rare = ItemRarityID.Yellow;
             Item.UseSound = SoundID.Item130;

@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using Terraria;
 using Terraria.ID;
@@ -8,7 +9,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Whips
 {
     public class ForeseeWhip : BaseWhipItem
     {
-        public override int TagDamage => 10;
+        public override int TagDamage => CrossModSystem.IEoRBalancing ? 5 : 10;
         public override float TagDamageMult => 1.05f;
         public override float TagCritChance => 0.10f;
         public override void SetDefaults()

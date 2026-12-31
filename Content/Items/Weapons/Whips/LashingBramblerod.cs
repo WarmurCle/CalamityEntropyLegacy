@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using System.Collections.Generic;
 using Terraria;
@@ -10,7 +11,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Whips
 {
     public class LashingBramblerod : BaseWhipItem
     {
-        public override int TagDamage => 10;
+        public override int TagDamage => CrossModSystem.IEoRBalancing ? 7 : 10;
         public override float TagCritChance => 0.05f;
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {

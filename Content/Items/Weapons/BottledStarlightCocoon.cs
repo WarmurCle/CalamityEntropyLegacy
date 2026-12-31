@@ -3,6 +3,7 @@ using CalamityEntropyLegacy.Content.Buffs;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles.LuminarisShoots;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Particles;
@@ -31,7 +32,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         }
         public override void SetDefaults()
         {
-            Item.damage = 30;
+            Item.damage = CrossModSystem.IEoRBalancing ? 25 : 30;
             Item.DamageType = DamageClass.Summon;
             Item.width = 22;
             Item.height = 26;

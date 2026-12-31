@@ -3,6 +3,7 @@ using CalamityEntropyLegacy.Content.Items.Armor.Azafure;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
 using CalamityMod.Particles;
@@ -21,7 +22,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.AzafureMissileLauncher
         {
             Item.width = 38;
             Item.height = 32;
-            Item.damage = 100;
+            Item.damage = CrossModSystem.IEoRBalancing ? 90 : 100;
             Item.mana = 0;
             Item.useTime = Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.RaiseLamp;
