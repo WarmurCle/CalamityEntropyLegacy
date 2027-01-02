@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -16,7 +17,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
         {
             Item.width = 62;
             Item.height = 62;
-            Item.damage = 190;
+            Item.damage = CrossModSystem.IEoRBalancing ? 150 : 190;
             Item.noMelee = true;
             Item.crit = 10;
             Item.noUseGraphic = true;
@@ -35,7 +36,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
 
 
 
-        public override float StealthDamageMultiplier => 0.75f;
+        public override float StealthDamageMultiplier => CrossModSystem.IEoRBalancing ? 1 : 0.75f;
         public override float StealthVelocityMultiplier => 1.5f;
         public override float StealthKnockbackMultiplier => 3f;
 

@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Weapons.Rogue;
@@ -31,7 +32,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.DamageType = CEUtils.RogueDC;
         }
 
-        public override float StealthDamageMultiplier => 1.2f;
+        public override float StealthDamageMultiplier => CrossModSystem.IEoRBalancing ? 1.15f : 1.2f;
         public override float StealthVelocityMultiplier => 1.5f;
         public override float StealthKnockbackMultiplier => 3f;
 

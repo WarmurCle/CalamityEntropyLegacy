@@ -2,6 +2,7 @@ using CalamityEntropyLegacy.Common;
 using CalamityEntropyLegacy.Content.Items.Books;
 using CalamityEntropyLegacy.Content.Items.Weapons.Thalassian;
 using CalamityEntropyLegacy.Content.Projectiles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Dusts;
 using CalamityMod.Enums;
@@ -42,7 +43,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             Item.DamageType = CEUtils.RogueDC;
         }
 
-        public override float StealthDamageMultiplier => 0.75f;
+        public override float StealthDamageMultiplier => CrossModSystem.IEoRBalancing ? 0.65f : 0.75f;
         public override float StealthVelocityMultiplier => 1f;
         public override float StealthKnockbackMultiplier => 4f;
 
@@ -271,11 +272,10 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             {
                 GeneralParticleHandler.SpawnParticle(new GlowSparkParticle(Projectile.Center, CEUtils.randomRot().ToRotationVector2() * Main.rand.NextFloat(24, 80), false, 36, Projectile.scale * 0.08f, Color.LightGreen, new Vector2(0.22f, 1), false, false));
             }
-            CEUtils.PlaySound("DoGLaserWallBigAttack", Main.rand.NextFloat(1.6f, 2f), Projectile.Center);
-            CEUtils.PlaySound("explosionbig", Main.rand.NextFloat(1, 1.2f), Projectile.Center);
-            CEUtils.PlaySound("explosionbig", Main.rand.NextFloat(1, 1.2f), Projectile.Center);
-            CEUtils.PlaySound("DemonSwordInsaneImpact", Main.rand.NextFloat(1.4f, 1.8f), Projectile.Center, 12, 0.7f);
-            ScreenShaker.AddShakeWithRangeFade(new ScreenShaker.ScreenShake(-Projectile.velocity.normalize() * 7, 4), Projectile.Distance(Main.LocalPlayer.Center), 5000);
+            CEUtils.PlaySound("DoGLaserWallBigAttack", Main.rand.NextFloat(1.6f, 2f), Projectile.Center, 6, 0.66f);
+            CEUtils.PlaySound("explosionbig", Main.rand.NextFloat(1, 1.2f), Projectile.Center, 6, 0.66f);
+            CEUtils.PlaySound("DemonSwordInsaneImpact", Main.rand.NextFloat(1.4f, 1.8f), Projectile.Center, 12, 0.3f);
+            ScreenShaker.AddShakeWithRangeFade(new ScreenShaker.ScreenShake(-Projectile.velocity.normalize() * 7, 4), Projectile.Distance(Main.LocalPlayer.Center), 3000);
         }
         public override void AI()
         {

@@ -21,6 +21,7 @@ using CalamityEntropyLegacy.Content.NPCs.VoidInvasion;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Projectiles.Pets;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Buffs.StatDebuffs;
 using CalamityMod.DataStructures;
@@ -1303,7 +1304,22 @@ namespace CalamityEntropyLegacy.Common
             {
                 DownedBossSystem.downedPrimordialWyrm = true;
             }
-            if (DownedBossSystem.downedAquaticScourge)
+            bool AbyssalPiercerCondition = false;
+            if (CrossModSystem.IEoRBalancing)
+            {
+                if (DownedBossSystem.downedAquaticScourge && NPC.downedPlantBoss)
+                {
+                    AbyssalPiercerCondition = true;
+                }
+            }
+            else
+            {
+                if (DownedBossSystem.downedAquaticScourge)
+                {
+                    AbyssalPiercerCondition = true;
+                }
+            }
+            if (AbyssalPiercerCondition)
             {
                 if (npc.ModNPC is Viperfish)
                 {

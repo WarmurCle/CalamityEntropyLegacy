@@ -4,6 +4,7 @@ using CalamityEntropyLegacy.Content.Items.Weapons.Thalassian;
 using CalamityEntropyLegacy.Content.Particles;
 using CalamityEntropyLegacy.Content.Projectiles;
 using CalamityEntropyLegacy.Content.Rarities;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Dusts;
 using CalamityMod.Items;
@@ -29,7 +30,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons.Swirlblades
             Item.useAnimation = Item.useTime = 30;
             Item.width = 50;
             Item.height = 58;
-            Item.damage = 50;
+            Item.damage = CrossModSystem.IEoRBalancing ? 40 : 50;
             Item.crit = 5;
             Item.ArmorPenetration = 15;
             Item.UseSound = SoundID.Item1 with { Volume = 1f };

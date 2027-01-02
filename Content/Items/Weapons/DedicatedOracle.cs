@@ -1,4 +1,5 @@
 using CalamityEntropyLegacy.Content.Particles;
+using CalamityEntropyLegacy.Core;
 using CalamityMod;
 using CalamityMod.Items;
 using CalamityMod.Items.Materials;
@@ -93,7 +94,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
                     Projectile.ai[1] = 59;
             }
             target.Center = targetPos;
-            player.Entropy().immune = 52;
+            player.Entropy().immune = CrossModSystem.IEoRBalancing ? 26 : 52;
             player.itemTime = player.itemAnimation = 4;
             Projectile.Center = target.Center;
             if (counter <= 8)
@@ -137,7 +138,7 @@ namespace CalamityEntropyLegacy.Content.Items.Weapons
             if (counter == 0) CEUtils.PlaySound("swing4", 1.6f, Projectile.Center);
             if (counter == 60)
             {
-                int stealthRegenDelay = 160.ApplyCdDec(player);
+                int stealthRegenDelay = CrossModSystem.IEoRBalancing ? 220.ApplyCdDec(player) : 160.ApplyCdDec(player);
                 player.Entropy().StealthRegenDelay = stealthRegenDelay;
                 for (int i = 0; i < 16; i++)
                 {
